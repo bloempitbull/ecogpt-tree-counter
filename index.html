@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.000.000 bomen in 2027 — EcoGPT x Trees for the Future</title>
+<style>
+  :root{--ink:#0d1a12;--paper:#f6f4ec;--green:#1f8a4c;--lime:#c8f169;--dark:#0b1f14;--muted:#5b6b60}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{background:var(--dark);color:#fff;padding:18px 0;border-bottom:4px solid var(--lime)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-weight:900;letter-spacing:-.5px;font-size:20px;text-transform:uppercase}
+  .logo span{color:var(--lime)}
+  header nav{display:flex;gap:10px;flex-wrap:wrap}
+  header a.btn{background:var(--lime);color:var(--dark);padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
+  header a.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+  .hero{background:var(--dark);color:#fff;padding:80px 0 90px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;inset:auto -10% -60% -10%;height:70%;background:radial-gradient(ellipse at center,rgba(200,241,105,.18),transparent 70%)}
+  .eyebrow{display:inline-block;background:rgba(200,241,105,.15);color:var(--lime);border:1px solid rgba(200,241,105,.4);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+  h1{font-size:clamp(38px,7vw,78px);line-height:.95;letter-spacing:-2.5px;font-weight:900;margin:22px 0 20px;max-width:16ch}
+  h1 em{font-style:normal;color:var(--lime)}
+  .hero p{max-width:60ch;font-size:18px;color:#c9d6cd}
+  .hero .actions{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn-primary{background:var(--lime);color:var(--dark);padding:16px 28px;border-radius:999px;text-decoration:none;font-weight:900;font-size:16px}
+  .btn-ghost{border:2px solid rgba(255,255,255,.35);color:#fff;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:800;font-size:16px}
+  section{padding:70px 0}
+  h2{font-size:clamp(28px,4vw,44px);letter-spacing:-1.5px;font-weight:900;margin-bottom:26px}
+  .counter{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:36px;box-shadow:8px 8px 0 var(--ink);position:relative}
+  .bar{height:34px;background:#e7e5da;border-radius:999px;overflow:hidden;border:2px solid var(--ink)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  .nums{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:18px 0 6px;font-weight:900}
+  .nums .big{font-size:clamp(34px,6vw,64px);letter-spacing:-2px;line-height:1}
+  .nums small{display:block;font-weight:700;color:var(--muted);font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-top:6px}
+  .pct{color:var(--green)}
+  .live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,138,76,.6)}70%{box-shadow:0 0 0 12px rgba(31,138,76,0)}100%{box-shadow:0 0 0 0 rgba(31,138,76,0)}}
+  .flash{position:absolute;top:20px;right:24px;background:var(--lime);color:var(--dark);font-weight:900;padding:8px 16px;border-radius:999px;font-size:14px;transform:translateY(-14px) scale(.8);opacity:0;transition:.4s}
+  .flash.show{transform:none;opacity:1}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:24px}
+  .card h3{font-size:18px;margin-bottom:8px;font-weight:900}
+  .card p{color:var(--muted);font-size:15px}
+  .calc{background:var(--dark);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  @media(max-width:720px){.calc{grid-template-columns:1fr}}
+  .calc label{display:block;font-weight:800;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:var(--lime);margin-bottom:8px}
+  .calc input,.calc select{width:100%;padding:14px 16px;border-radius:12px;border:2px solid #2a4436;background:#12291c;color:#fff;font-size:18px;font-weight:700}
+  .calc input:focus,.calc select:focus{outline:2px solid var(--lime)}
+  .result{font-size:clamp(48px,8vw,84px);font-weight:900;letter-spacing:-3px;line-height:1;color:var(--lime)}
+  .result small{display:block;font-size:15px;color:#c9d6cd;letter-spacing:0;font-weight:700;margin-top:10px}
+  .note{font-size:14px;color:var(--muted);margin-top:16px}
+  footer{background:var(--dark);color:#9fb3a6;padding:40px 0;font-size:14px;text-align:center}
+  footer a{color:var(--lime)}
+  .reveal{opacity:0;transform:translateY(18px);transition:.7s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">EcoGPT <span>x</span> Trees for the Future</div>
+    <nav>
+      <a class="btn-ghost btn" href="#jouw-bomen">Bereken jouw bomen</a>
+      <a class="btn" href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Mijlpaal 2027</span>
+    <h1><span id="heroCount">638.156</span> bomen. Doel: <em>1.000.000</em> in 2027.</h1>
+    <p>Samen staan we op <span id="heroPct">63,8%</span> van de mijlpaal van één miljoen bomen. Dat is het officiële totaal aan gefinancierde bomen — gedocumenteerde financiering, geen onafhankelijk geauditeerd cijfer. Elke chat in EcoGPT telt mee voor de volgende boom.</p>
+    <div class="actions">
+      <a class="btn-primary" href="#de-teller">Zie de teller</a>
+      <a class="btn-ghost" href="#jouw-bomen">Bereken jouw bomen</a>
+    </div>
+  </div>
+</div>
+
+<section id="de-teller">
+  <div class="wrap">
+    <h2>De teller naar één miljoen</h2>
+    <div class="counter reveal">
+      <div class="flash" id="flash">+1 boom</div>
+      <div class="live"><span class="dot"></span>Live — telt mee zodra er een boom geplant wordt</div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="nums">
+        <div class="big"><span id="planted">0</span><small>bomen gefinancierd</small></div>
+        <div class="big pct"><span id="percent">0%</span><small>van 1.000.000</small></div>
+        <div class="big"><span id="left">0</span><small>nog te gaan</small></div>
+      </div>
+    </div>
+    <p class="note">Officieel totaal inclusief eerdere bijdragen. Het doel van 1.000.000 bomen in 2027 is een ambitie, geen garantie.</p>
+  </div>
+</section>
+
+<section id="jouw-bomen" style="background:#fff;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
+  <div class="wrap">
+    <h2>Jouw bomen</h2>
+    <div class="calc reveal">
+      <div>
+        <label for="chats">Aantal chats</label>
+        <input id="chats" type="number" min="0" value="250" inputmode="numeric">
+        <label for="plan" style="margin-top:20px">Plan</label>
+        <select id="plan">
+          <option value="100">Gratis — 1 boom per 100 chats</option>
+          <option value="50">Pro — 1 boom per 50 chats</option>
+        </select>
+      </div>
+      <div>
+        <div class="result"><span id="myTrees">2</span><small>bomen van jou</small></div>
+        <p class="note" id="nextTree"></p>
+      </div>
+    </div>
+    <p class="note">Je eigen officiële cijfers vind je in je profiel bij 'impact'. Dit is een schatting op basis van het plan.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Waarom dit telt</h2>
+    <div class="grid">
+      <div class="card reveal"><h3>Minder rekenkracht per antwoord</h3><p>EcoGPT draait op efficiënte open-source mixture-of-experts modellen met ongeveer 10x minder actieve parameters dan de grote modellen, dus elk antwoord kost minder computing.</p></div>
+      <div class="card reveal"><h3>Schone stroom in Seattle</h3><p>De GPUs staan in Lynnwood, WA, op een net dat voor 90% koolstofvrij is, vooral waterkracht. De faciliteit is ENERGY STAR-gecertificeerd en vooral luchtgekoeld.</p></div>
+      <div class="card reveal"><h3>Bomen via één partner</h3><p>Alle bomen lopen via Trees for the Future, die agroforestry-projecten in Sub-Sahara-Afrika ondersteunt.</p></div>
+    </div>
+    <p class="note">Er is geen publieke kaart met een exact aantal bomen per land of regio — de officiële cijfers gaan over het totaal.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Made by maxkiekens | <a href="mailto:maxkiekens89@gmail.com">maxkiekens89@gmail.com</a><br>
+    Bronnen: <a href="https://ecogpt.com/about">ecogpt.com/about</a> · <a href="https://trees.org/support/corporate-sponsors/ecogpt">trees.org</a><br>
+    Cijfers zijn gedocumenteerde financiering, niet onafhankelijk door een derde partij geauditeerd.
+  </div>
+</footer>
+
+<script>
+  const FALLBACK_TOTAL = 638156;
+  const GOAL = 1000000;
+  const DATA_URL = 'bomen.json';
+  const POLL_MS = 30000;
+
+  let current = 0;
+  const nl = n => n.toLocaleString('nl-BE');
+  const pctStr = n => (n / GOAL * 100).toFixed(1).replace('.', ',') + '%';
+
+  const els = {
+    planted: document.getElementById('planted'),
+    left: document.getElementById('left'),
+    percent: document.getElementById('percent'),
+    bar: document.getElementById('bar'),
+    hero: document.getElementById('heroCount'),
+    heroPct: document.getElementById('heroPct'),
+    flash: document.getElementById('flash')
+  };
+
+  function animateTo(from, to, dur){
+    const start = performance.now();
+    function step(t){
+      const p = Math.min((t - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      render(Math.round(from + (to - from) * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function render(v){
+    els.planted.textContent = nl(v);
+    els.left.textContent = nl(Math.max(0, GOAL - v));
+    els.percent.textContent = pctStr(v);
+    els.hero.textContent = nl(v);
+    els.heroPct.textContent = pctStr(v);
+    els.bar.style.width = Math.min(100, v / GOAL * 100) + '%';
+  }
+
+  function flash(diff){
+    els.flash.textContent = '+' + nl(diff) + (diff === 1 ? ' boom' : ' bomen');
+    els.flash.classList.add('show');
+    setTimeout(() => els.flash.classList.remove('show'), 2600);
+  }
+
+  function update(newTotal){
+    if (!Number.isFinite(newTotal) || newTotal < 0) return;
+    if (current === 0){ current = newTotal; animateTo(0, newTotal, 1600); return; }
+    if (newTotal > current){
+      const diff = newTotal - current;
+      animateTo(current, newTotal, 1400);
+      flash(diff);
+      current = newTotal;
+    } else if (newTotal < current){
+      animateTo(current, newTotal, 800);
+      current = newTotal;
+    }
+  }
+
+  async function poll(){
+    try{
+      const res = await fetch(DATA_URL + '?t=' + Date.now(), {cache:'no-store'});
+      if (!res.ok) throw new Error('geen data');
+      const data = await res.json();
+      update(Number(data.totaal));
+    }catch(e){
+      if (current === 0) update(FALLBACK_TOTAL);
+    }
+  }
+
+  update(FALLBACK_TOTAL);
+  poll();
+  setInterval(poll, POLL_MS);
+
+  const chats = document.getElementById('chats');
+  const plan = document.getElementById('plan');
+  const myTrees = document.getElementById('myTrees');
+  const nextTree = document.getElementById('nextTree');
+
+  function calc(){
+    const c = Math.max(0, parseInt(chats.value || '0', 10));
+    const per = parseInt(plan.value, 10);
+    myTrees.textContent = nl(Math.floor(c / per));
+    const rest = per - (c % per);
+    nextTree.textContent = c === 0
+      ? 'Vul je aantal chats in om te beginnen.'
+      : 'Nog ' + nl(rest) + (rest === 1 ? ' chat' : ' chats') + ' tot je volgende boom.';
+  }
+  chats.addEventListener('input', calc);
+  plan.addEventListener('change', calc);
+  calc();
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.2});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
